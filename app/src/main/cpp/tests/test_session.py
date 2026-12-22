@@ -20,6 +20,12 @@ EGLContext eglGetCurrentContext();
 EGLBoolean eglSwapInterval(EGLDisplay, EGLint);
 EGLint eglGetError();
 """,
+    "GLES3/gl3.h": COMMON + """typedef struct FakeSync *GLsync;
+enum { GL_SYNC_GPU_COMMANDS_COMPLETE = 0x9117 };
+#define GL_TIMEOUT_IGNORED 0xFFFFFFFFFFFFFFFFull
+GLsync glFenceSync(unsigned, unsigned); void glDeleteSync(GLsync); void glFlush(); void glFinish();
+void glWaitSync(GLsync, unsigned, unsigned long long);
+""",
     "android/log.h": "#pragma once\nenum { ANDROID_LOG_INFO };\ninline int __android_log_print(int, const char *, const char *, ...) { return 0; }\n",
     "android/input.h": "#pragma once\nstruct AInputEvent;\n",
     "android/looper.h": COMMON + """struct ALooper;

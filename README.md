@@ -102,6 +102,8 @@ Add-on bisa membaca dan mengubah file di HP. Pasang hanya dari sumber tepercaya.
 ## Hemat RAM
 
 - Undo dibatasi 10 langkah dan 256 MB. Bisa diubah di **Edit > Preferences > System > Memory & Limits**.
+- Saat RAM mulai penuh, sebagian data model, tekstur, dan undo disimpan di cache penyimpanan (maksimal 8 GB). Cache terhapus sendiri saat aplikasi ditutup, dan mati kalau ruang kosong HP di bawah 2 GB. Model besar bisa terasa lebih lambat.
+- Pemakaian cache dicatat di `Blender/Logs/cache.txt`.
 - Kalau muncul "RAM HP hampir habis", simpan proyek dulu, lalu tutup aplikasi lain atau kurangi poligon dengan modifier **Decimate**.
 
 ## Kalau ada masalah

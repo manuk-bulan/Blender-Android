@@ -259,7 +259,7 @@ public class OBLNativeActivity extends NativeActivity
 
     private final TouchCursor mTouchCursor = new TouchCursor(this);
     private final SideMargin mSideMargin = new SideMargin(this);
-    private final MemoryWatch mMemoryWatch = new MemoryWatch(this);
+    private final MemoryWatch mMemoryWatch = new MemoryWatch(this, this::cacheUsed);
 
     /** Called by name from libblendertouch.so, on the engine thread. */
     public void onTouchCursor(int x, int y, boolean visible) {
@@ -352,6 +352,9 @@ public class OBLNativeActivity extends NativeActivity
     /** In libblendertouch.so: the engine's window for this surface. */
     private native long nativeWindow(Surface surface);
 
+    /** In libblendertouch.so: bytes of Blender's memory that are kept on storage. */
+    private native long cacheUsed();
+
     /** In libblendertouch.so: gives a window of the engine a new surface. */
     private native void restoreWindow(long lostWindow, Surface surface);
 
@@ -405,6 +408,7 @@ public class OBLNativeActivity extends NativeActivity
             strHomePath=intent.getStringExtra("HomePath");
             strConfigPath=intent.getStringExtra("ConfigPath");
         }
+        mMemoryWatch.logTo(new File(strHomePath, "Logs/cache.txt"));
         initial(strHomePath,strConfigPath);
 
         //  监听键盘弹出和隐藏

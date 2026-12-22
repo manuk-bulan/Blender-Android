@@ -76,6 +76,22 @@ EGLBoolean eglSwapInterval(EGLDisplay, EGLint n) { CHECK(draw); interval[draw] =
 EGLint eglGetError() { return 0; }
 void setEpoxy(void *, const char *, void *) {}
 
+// OpenGL: which contexts have work that nobody waited for.
+struct FakeSync { void *context; bool sent; };
+std::set<void *> unfinished;
+int syncsAlive;
+bool fences;
+GLsync glFenceSync(unsigned, unsigned) {
+  CHECK(ctx);
+  if (!fences) return nullptr;
+  syncsAlive++;
+  return new FakeSync{ctx, false};
+}
+void glDeleteSync(GLsync s) { CHECK(ctx); syncsAlive--; delete s; }
+void glFlush() { CHECK(ctx); if (leftWork) leftWork->sent = true; }
+void glFinish() { unfinished.erase(ctx); }
+void glWaitSync(GLsync s, unsigned, unsigned long long) { CHECK(ctx && s->sent); unfinished.erase(s->context); }
+
 // The engine.
 struct GhostWindow {
   char bytes[0x70];
@@ -177,7 +193,10 @@ void reset() {
   surfacesAlive.clear(); windowsAlive.clear(); onWindow.clear(); interval.clear(); script.clear(); manager.windows.clear();
   for (Surface &s : surfaces) s = {};
   draw = ctx = nullptr;
-  pbuffers = surfaceless = true;
+  pbuffers = surfaceless = fences = true;
+  unfinished.clear();
+  leftWork = nullptr;
+  syncsAlive = 0;
   realSwaps = autosaves = exitSaves = kills = leaves = 0;
   memset(engineCmds, 0, sizeof(engineCmds));
   started = parked = false;
@@ -288,6 +307,18 @@ const Test tests[] = {
     {"closed before the engine started", [] {
       send(CMD_DESTROY);
       CHECK(!kills && !exitSaves && engineCmds[CMD_DESTROY] == 1);
+    }},
+    {"window waits for the 3D view", [] {
+      begin();
+      EGLSurface off = eglCreatePbufferSurface(nullptr, nullptr, nullptr);
+      for (int i = 0; i < 8; i++) {
+        fences = i < 6;
+        makeCurrent(nullptr, off, off, OFFSCREEN);
+        unfinished.insert(OFFSCREEN);
+        if (i % 2) makeCurrent(nullptr, nullptr, nullptr, nullptr);  // Released in between.
+        makeCurrent(nullptr, window, window, MAIN);
+        CHECK(unfinished.empty() && syncsAlive == 0);
+      }
     }},
     {"saved surface goes back to eglMakeCurrent", [] {
       begin();

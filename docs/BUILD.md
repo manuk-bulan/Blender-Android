@@ -4,7 +4,7 @@ Alat yang diperlukan dan langkah build ada di [README](../README.md#build-sendir
 
 ## Pengingat setiap build
 
-1. Versi tetap `0.0.2`. Naikkan hanya kalau pemilik proyek memintanya.
+1. Versi tetap `0.0.3`. Naikkan hanya kalau pemilik proyek memintanya.
 2. Library harus tetap dikompres. Build gagal sendiri kalau APK lebih dari 250 MB.
 3. Jalankan `tools/check_apk.py` (semua baris harus `ok`) dan uji di `tools/tests`.
 4. Commit, lalu kirim ke kedua repo dengan `python tools/release.py --push`. APK, berkas biner, dan kunci tanda tangan tidak boleh ikut.
@@ -47,7 +47,11 @@ javac -cp "$ANDROID_HOME/platforms/android-34/android.jar" -d <folder kosong> to
 java -cp <folder kosong> com.epai.oblender.MemoryWatchTest
 ```
 
-`R.java` cukup berisi `class R { static class string { static int low_memory; } }` dengan paket `com.epai.oblender`.
+`R.java` cukup berisi `class R { static class string { static int low_memory, cache_used; } }` dengan paket `com.epai.oblender`.
+
+## Uji cache memori
+
+`app/src/main/cpp/tests/test_spill.sh` menguji `spill.cpp` di Linux dengan clang dan systemd, termasuk data 600 MB dengan RAM 200 MB.
 
 ## Uji di Blender PC
 

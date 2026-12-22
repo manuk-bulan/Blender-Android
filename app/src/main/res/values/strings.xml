@@ -31,6 +31,7 @@
     <string name="keep_channel">Blender tetap terbuka</string>
     <string name="keep_title">Blender masih terbuka</string>
     <string name="keep_text">Ketuk untuk melanjutkan pekerjaan.</string>
+    <string name="cache_used">RAM mulai penuh. Sebagian data model disimpan di cache.</string>
     <string name="low_memory">RAM HP hampir habis. Simpan proyek sekarang.</string>
     <string name="touch_mouse">Mode mouse</string>
     <string name="touch_direct">Mode sentuh langsung</string>

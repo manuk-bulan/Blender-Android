@@ -17,6 +17,7 @@
 #include "app.h"
 #include "gestures.h"
 #include "gles31.h"
+#include "memory.h"
 #include "savepath.h"
 #include "session.h"
 #include "surfaces.h"
@@ -401,6 +402,7 @@ extern "C" __attribute__((visibility("default"))) void ANativeActivity_onCreate(
   installSurfaces(lib);
   installVolumes(lib, reinterpret_cast<void *>(start), activity);
   installSavePath(reinterpret_cast<void *>(start));
+  installMemory(lib, reinterpret_cast<void *>(start), activity);
   start(activity, savedState, savedStateSize);
   LOG("session %s", installSession(lib, static_cast<App *>(activity->instance), releaseTouch) ? "kept" : "ends when the app is left");
   LOG("touchpad mode %s", install(lib, reinterpret_cast<void *>(start), activity) ? "ready" : "off, using engine touch");

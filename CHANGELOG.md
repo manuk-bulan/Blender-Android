@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 0.0.3
+
+- Perbaikan teks info, statistik, panah arah, dan tombol navigasi yang kedap-kedip di area 3D
+- Cache di penyimpanan untuk model besar saat RAM HP mulai penuh
+
 ## 0.0.2
 
 - Undo dibatasi 10 langkah dan 256 MB supaya hemat RAM

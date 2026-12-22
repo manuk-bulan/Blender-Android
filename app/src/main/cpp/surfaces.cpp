@@ -1,5 +1,6 @@
 #include "surfaces.h"
 
+#include <GLES3/gl3.h>
 #include <android/log.h>
 
 #include "slots.h"
@@ -58,9 +59,43 @@ EGLSurface createWindowSurface(EGLDisplay display, EGLConfig config, ANativeWind
   return real;
 }
 
+// The 3D view is drawn in a context of its own, then shown by the context of the window. The GPU may
+// do the second before the end of the first: names, statistics and gizmos, drawn last, were missing
+// at random. The next context waits for the previous one, on the GPU only.
+thread_local GLsync leftWork = nullptr;
+
+void leaveContext(EGLContext next) {
+  const EGLContext now = eglGetCurrentContext();
+  if (now == EGL_NO_CONTEXT || now == next) {
+    return;
+  }
+  if (leftWork) {
+    glDeleteSync(leftWork);
+  }
+  leftWork = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
+  if (leftWork) {
+    glFlush();  // Otherwise the fence itself might never arrive.
+  }
+  else {
+    glFinish();
+  }
+}
+
+void enterContext() {
+  if (leftWork) {
+    glWaitSync(leftWork, 0, GL_TIMEOUT_IGNORED);
+    glDeleteSync(leftWork);
+    leftWork = nullptr;
+  }
+}
+
 EGLBoolean makeCurrent(EGLDisplay display, EGLSurface draw, EGLSurface read, EGLContext context) {
+  leaveContext(context);
   const EGLSurface realDraw = actual(draw);
   const EGLBoolean ok = eglMakeCurrent(display, realDraw, read == draw ? realDraw : actual(read), context);
+  if (ok && context != EGL_NO_CONTEXT) {
+    enterContext();
+  }
   Surface *s = find(draw);
   if (ok && s && s->newlyMade && s->real != EGL_NO_SURFACE) {
     s->newlyMade = false;
