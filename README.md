@@ -101,6 +101,10 @@ Add-on bisa membaca dan mengubah file di HP. Pasang hanya dari sumber tepercaya.
 
 Tulis di [Issues](https://github.com/manuk-bulan/Blender-Android/issues): tipe HP, versi Android, dan apa yang dilakukan sebelum masalah muncul. Lampirkan berkas dari `Blender/Logs` bila ada. Periksa isinya dulu, karena Issues bisa dibaca siapa saja.
 
+## Dukung proyek ini
+
+Aplikasi ini gratis. Kalau terbantu dan ingin mendukung pengembangannya, donasi bisa lewat [sociabuzz.com/manukbulan/tribe](https://sociabuzz.com/manukbulan/tribe).
+
 ## Isi repositori
 
 | Folder | Isi |
