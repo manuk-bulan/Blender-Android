@@ -1,0 +1,38 @@
+# Build output
+.gradle/
+build/
+.cxx/
+.idea/
+*.iml
+local.properties
+*.apk
+*.log
+__pycache__/
+
+# Never publish signing keys
+*.jks
+*.keystore
+keystore.properties
+
+# Fetched by tools/get_binaries.py: engine libraries, Python and Blender's own data
+/app/src/main/jniLibs/
+/blender-data/src/main/assets/*
+# ...except the files changed for this app
+!/blender-data/src/main/assets/scripts/
+/blender-data/src/main/assets/scripts/*
+!/blender-data/src/main/assets/scripts/modules/
+/blender-data/src/main/assets/scripts/modules/*
+!/blender-data/src/main/assets/scripts/modules/addon_utils.py
+!/blender-data/src/main/assets/scripts/modules/android_native_modules.py
+!/blender-data/src/main/assets/scripts/modules/bpy/
+/blender-data/src/main/assets/scripts/modules/bpy/*
+!/blender-data/src/main/assets/scripts/modules/bpy/path.py
+!/blender-data/src/main/assets/scripts/modules/bpy_extras/
+/blender-data/src/main/assets/scripts/modules/bpy_extras/*
+!/blender-data/src/main/assets/scripts/modules/bpy_extras/image_utils.py
+!/blender-data/src/main/assets/scripts/startup/
+/blender-data/src/main/assets/scripts/startup/*
+!/blender-data/src/main/assets/scripts/startup/android_defaults.py
+!/blender-data/src/main/assets/scripts/startup/bl_operators/
+/blender-data/src/main/assets/scripts/startup/bl_operators/*
+!/blender-data/src/main/assets/scripts/startup/bl_operators/userpref.py

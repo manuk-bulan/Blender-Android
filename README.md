@@ -34,7 +34,35 @@ Unduh hanya dari halaman ini. Kode SHA-256 setiap APK ada di catatan rilisnya. P
 | Geser 2 jari | Putar tampilan |
 | Cubit | Zoom |
 | Ketuk 3 jari | Ganti mode mouse / sentuh langsung |
-| Ketuk pojok kiri bawah | Panel tombol (Ctrl, Alt, dan lainnya) |
+| Ketuk pojok kiri bawah | Buka [panel tombol keyboard](#panel-tombol-keyboard) |
+
+## Panel tombol keyboard
+
+Panel ini menggantikan keyboard fisik untuk pintasan seperti Tab, Ctrl+Z, atau Shift+A.
+
+**1. Ketuk sudut kiri bawah layar Blender.**
+
+![Ketuk sudut kiri bawah layar untuk membuka panel tombol](docs/images/panel-1-buka.png)
+
+**2. Pilih tombol yang diperlukan.**
+
+![Bagian-bagian panel tombol dan kegunaannya](docs/images/panel-2-pakai.png)
+
+| Halaman | Isi |
+|---|---|
+| Page 1 | Shift, Ctrl, Alt, MMB, RMB, scroll, Esc, F2, F3, F4, F12, Home, Enter, `` ` ``, 1–5, Q, W, T, I, O, A, X, Y, Z, C |
+| Page 2 | N, M, koma, titik, Spasi, PgUp, PgDn, panah, Tab, Delete, R, S, G, H, /, D, J, V, E, B, F, angka numpad 0–5 |
+| Page 3 | Numpad +, -, *, /, titik, Enter |
+
+Contoh:
+
+| Tujuan | Caranya |
+|---|---|
+| Pindah Object Mode dan Edit Mode | Arahkan kursor ke area 3D, lalu **Page 2** > **Tab** |
+| Undo | Ketuk **Ctrl** sampai merah, ketuk **Z**, lalu ketuk **Ctrl** lagi untuk melepas |
+| Tambah objek | Arahkan kursor ke area 3D, ketuk **Shift**, ketuk **A**, lalu lepas **Shift** |
+
+Kalau Blender terasa aneh saat diklik, periksa apakah Shift, Ctrl, atau Alt masih merah.
 
 ## Pembaruan
 
@@ -73,9 +101,22 @@ Add-on bisa membaca dan mengubah file di HP. Pasang hanya dari sumber tepercaya.
 
 Tulis di [Issues](https://github.com/manuk-bulan/Blender-Android/issues): tipe HP, versi Android, dan apa yang dilakukan sebelum masalah muncul. Lampirkan berkas dari `Blender/Logs` bila ada. Periksa isinya dulu, karena Issues bisa dibaca siapa saja.
 
+## Isi repositori
+
+| Folder | Isi |
+|---|---|
+| `app` | Aplikasi Android |
+| `app/src/main/cpp` | Lapisan sentuh dan perbaikan untuk mesin Blender |
+| `blender-data` | Berkas Python Blender yang diubah untuk aplikasi ini |
+| `engine-glue` | Kode penghubung mesin dari proyek asal, hanya untuk acuan |
+| `tools` | Skrip pengambil berkas biner dan pemeriksa APK, dan skrip rilis |
+| `docs` | Cara build dan gambar panduan |
+
+Mesin Blender, Python, dan data lain tidak disimpan di sini, tetapi diambil dengan `tools/get_binaries.py`. Lihat [docs/BUILD.md](docs/BUILD.md).
+
 ## Kredit dan lisensi
 
 - [Blender](https://www.blender.org) oleh Blender Foundation. Nama dan logo Blender adalah milik Blender Foundation.
 - Mesin Android dan aplikasi asal: [dshawshank/APP-android_arm64](https://github.com/dshawshank/APP-android_arm64), commit `1ebb8f4` dan rilis v0.0.5. Sumber mesinnya: [Blender-android_arm64](https://github.com/dshawshank/Blender-android_arm64).
 - Diubah oleh Manuk Bulan sejak Desember 2026.
-- Lisensi: GNU GPL, lihat [LICENSE](LICENSE). Kode sumber setiap versi ada di [Releases](https://github.com/manuk-bulan/Blender-Android/releases), berkas `Blender-Android-v...-source.zip`. Unduhan "Source code" otomatis dari GitHub hanya berisi panduan ini.
+- Lisensi: GNU GPL, lihat [LICENSE](LICENSE). APK setiap rilis dibuat dari kode sumber pada tag versi yang sama.

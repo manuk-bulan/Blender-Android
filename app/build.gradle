@@ -1,0 +1,98 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The folder around the repository, with keystore/ and outputapk/. The signing key is never in the repository.
+def workDir = rootProject.layout.projectDirectory.dir("..")
+
+android {
+    namespace 'com.epai.oblender'
+    compileSdk 34
+
+    defaultConfig {
+        // The Java package stays com.epai.oblender: libblender.so looks classes up by that name.
+        applicationId "com.blenderandroid.manukbulan"
+        minSdk 28
+        targetSdk 30
+        // Fixed on purpose: both change only when the owner asks for a new version. The code is 3
+        // because phones refuse to install a lower one over a build they already have.
+        versionCode 3
+        versionName "0.0.1"
+        ndk {
+            abiFilters "arm64-v8a"
+        }
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=none"
+            }
+        }
+    }
+    ndkVersion "26.1.10909125"
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+    signingConfigs {
+        release {
+            def secrets = workDir.file("keystore/keystore.properties").asFile
+            if (secrets.exists()) {
+                def props = new Properties()
+                secrets.withInputStream { props.load(it) }
+                storeFile workDir.file("keystore/blender-android.jks").asFile
+                storePassword props.password
+                keyAlias "blender-android"
+                keyPassword props.password
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Without the key, sign for testing only; such an APK cannot update a released one.
+            signingConfig signingConfigs.release.storeFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    androidResources {
+        ignoreAssetsPattern = rootProject.ext.slimAssets
+    }
+    packagingOptions {
+        jniLibs {
+            // Compressed in the APK (450 MB -> 190 MB); Android unpacks them on install.
+            useLegacyPackaging = true
+            // Prebuilt libraries, including libblender.so from the v0.0.5 release: package unchanged.
+            keepDebugSymbols += "**/*.so"
+        }
+    }
+    lint {
+        checkReleaseBuilds false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+// Puts the finished APK in outputapk.
+def exportApk = tasks.register("exportApk", Copy) {
+    from layout.buildDirectory.file("outputs/apk/release/app-release.apk")
+    into workDir.dir("outputapk")
+    rename { "Blender Android.apk" }
+    doFirst {
+        // Reminder: the libraries must stay compressed (jniLibs.useLegacyPackaging).
+        def size = layout.buildDirectory.file("outputs/apk/release/app-release.apk").get().asFile.length()
+        if (size > 250L * 1024 * 1024) {
+            throw new GradleException("APK is ${size.intdiv(1024 * 1024)} MB: the libraries are not compressed")
+        }
+    }
+}
+tasks.matching { it.name == "assembleRelease" }.configureEach { finalizedBy exportApk }
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.1'
+    implementation project(path: ':blender-data')
+}

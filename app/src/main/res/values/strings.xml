@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Blender Android</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_startup">FullscreenActivity</string>
+    <string name="dummy_button">Dummy Button</string>
+    <string name="dummy_content">DUMMY\nCONTENT</string>
+    <string name="installing">Menyiapkan Blender, mohon tunggu…</string>
+    <string name="storage_title">Izin penyimpanan</string>
+    <string name="storage_message">Blender memerlukan akses file untuk membuka dan menyimpan proyek di HP ini.</string>
+    <string name="storage_allow">Izinkan</string>
+    <string name="storage_skip">Nanti saja</string>
+    <string name="error_gles">GPU HP ini belum cukup untuk Blender. Minimal OpenGL ES 3.1.\n\n%1$s</string>
+    <string name="error_space">Ruang penyimpanan kurang. Kosongkan minimal 400 MB, lalu buka lagi.</string>
+    <string name="error_install">Gagal menyiapkan berkas Blender: %1$s</string>
+    <string name="gles_partial">GPU HP ini tidak punya semua fitur yang dipakai Blender. Sebagian tampilan bisa hilang atau aplikasi bisa tertutup sendiri.\n\n%1$s</string>
+    <string name="try_anyway">Coba saja</string>
+    <string name="crash_title">Blender tadi tertutup mendadak</string>
+    <string name="crash_message">Catatannya tersimpan di folder Blender/Logs. Kalau penyebabnya add-on, buka tanpa add-on dulu. Add-on tidak dihapus dan aktif lagi saat dibuka normal.</string>
+    <string name="crash_normal">Buka normal</string>
+    <string name="crash_safe">Tanpa add-on</string>
+    <string name="update_title">Versi baru: %1$s</string>
+    <string name="update_message">Yang baru:\n%1$s\n\nSetelah diunduh, pasang di atas aplikasi ini. Proyek dan add-on tidak terhapus.</string>
+    <string name="update_download">Unduh</string>
+    <string name="update_later">Nanti</string>
+    <string name="update_skip">Lewati versi ini</string>
+    <string name="splash_engine">Blender 3.6.22 LTS By Manuk Bulan</string>
+    <string name="splash_app">Blender Android %1$s</string>
+    <string name="splash_loading">Memuat…</string>
+    <string name="close">Tutup</string>
+    <string name="keep_channel">Blender tetap terbuka</string>
+    <string name="keep_title">Blender masih terbuka</string>
+    <string name="keep_text">Ketuk untuk melanjutkan pekerjaan.</string>
+    <string name="touch_mouse">Mode mouse</string>
+    <string name="touch_direct">Mode sentuh langsung</string>
+</resources>

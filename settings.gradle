@@ -1,0 +1,4 @@
+rootProject.name = 'Blender-Native-Android'
+
+include ':app'
+include ':blender-data'

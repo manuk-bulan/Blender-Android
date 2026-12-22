@@ -1,0 +1,32 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.6.0"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Files left out of the APK (they stay in the source tree): desktop GPU kernels,
+// Windows binaries and Python development tools, none of which can run on Android.
+// This replaces the default pattern, whose "<dir>_*" rule dropped needed Python
+// packages such as numpy/_typing.
+ext.slimAssets = [
+        '!.svn', '!.git', '!.gitignore', '!.ds_store', '!*.scc', '!CVS', '!thumbs.db', '!picasa.ini', '!*~',
+        '!*.cubin', '!*.ptx', '!*.hipfb', '!*.fatbin',
+        '!*.pyd', '!*.dll', '!*.exe', '!*.pdb', '!*.whl',
+        '!<dir>Cython', '!<dir>mesonbuild', '!<dir>pip', '!<dir>ensurepip', '!<dir>venv',
+        '!<dir>lib2to3', '!<dir>test', '!<dir>tests', '!<dir>__pycache__', '!<dir>__phello__'
+].join(':')
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
