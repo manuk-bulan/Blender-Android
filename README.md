@@ -78,4 +78,4 @@ Tulis di [Issues](https://github.com/manuk-bulan/Blender-Android/issues): tipe H
 - [Blender](https://www.blender.org) oleh Blender Foundation. Nama dan logo Blender adalah milik Blender Foundation.
 - Mesin Android dan aplikasi asal: [dshawshank/APP-android_arm64](https://github.com/dshawshank/APP-android_arm64), commit `1ebb8f4` dan rilis v0.0.5. Sumber mesinnya: [Blender-android_arm64](https://github.com/dshawshank/Blender-android_arm64).
 - Diubah oleh Manuk Bulan sejak Desember 2026.
-- Lisensi: GNU GPL, lihat [LICENSE](LICENSE).
+- Lisensi: GNU GPL, lihat [LICENSE](LICENSE). Kode sumber setiap versi ada di [Releases](https://github.com/manuk-bulan/Blender-Android/releases), berkas `Blender-Android-v...-source.zip`. Unduhan "Source code" otomatis dari GitHub hanya berisi panduan ini.
