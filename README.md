@@ -8,7 +8,7 @@ Dibuat oleh Manuk Bulan. Proyek tidak resmi, tidak berafiliasi dengan Blender Fo
 
 ## Unduh
 
-**[Unduh APK versi terbaru](https://github.com/manuk-bulan/Blender-Android/releases/latest)** (sekitar 190 MB)
+**[Unduh APK versi terbaru](https://github.com/manuk-bulan/Blender-Android/releases/latest)** (sekitar 180-190 MB)
 
 1. Buka halaman di atas, lalu ketuk berkas `.apk`.
 2. Buka berkas yang sudah diunduh. Kalau diminta, izinkan pemasangan dari browser.

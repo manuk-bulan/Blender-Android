@@ -19,7 +19,7 @@ Kode sumber ada di dua repo dengan isi yang sama: repo privat sebagai cadangan, 
 2. Tulis perubahannya di `CHANGELOG.md`, satu baris `- ` per perubahan. Teks ini juga muncul di pemberitahuan aplikasi.
 3. Build dan commit, lalu jalankan `python tools/release.py`. Skrip memeriksa APK, mengirim kode ke kedua repo, membuat rilis, lalu mengunduhnya lagi untuk dicocokkan.
 
-`python tools/release.py --push` hanya mengirim kode dan panduan, tanpa rilis. `--replace` mengganti APK pada versi yang sudah dirilis; pengguna lama tidak diberi tahu.
+`python tools/release.py --push` hanya mengirim kode dan panduan, tanpa rilis. Skrip berhenti kalau repo publik pernah diedit langsung di situs GitHub: salin dulu perubahannya ke sini. `--replace` mengganti APK pada versi yang sudah dirilis; pengguna lama tidak diberi tahu.
 
 ## Kunci tanda tangan
 

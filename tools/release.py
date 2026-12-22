@@ -44,6 +44,9 @@ def push_source():
         sys.exit("Unexpected changes in %s" % PUBLIC)
     git(PUBLIC, "fetch", "-q", "origin", "main")
     parent = git(PUBLIC, "rev-parse", "FETCH_HEAD")
+    if parent != git(PUBLIC, "rev-parse", "HEAD"):
+        sys.exit("The public repository was edited elsewhere. Copy the changes here, then run "
+                 "git merge --ff-only origin/main in %s" % PUBLIC)
     git(PUBLIC, "fetch", "-q", "--no-tags", str(ROOT), "HEAD")
     with tempfile.TemporaryDirectory() as folder:
         index = {**os.environ, "GIT_INDEX_FILE": str(Path(folder) / "index")}
