@@ -4,7 +4,7 @@ Alat yang diperlukan dan langkah build ada di [README](../README.md#build-sendir
 
 ## Pengingat setiap build
 
-1. Versi tetap `0.0.1`. Naikkan hanya kalau pemilik proyek memintanya.
+1. Versi tetap `0.0.2`. Naikkan hanya kalau pemilik proyek memintanya.
 2. Library harus tetap dikompres. Build gagal sendiri kalau APK lebih dari 250 MB.
 3. Jalankan `tools/check_apk.py` (semua baris harus `ok`) dan uji di `tools/tests`.
 4. Commit, lalu kirim ke kedua repo dengan `python tools/release.py --push`. APK, berkas biner, dan kunci tanda tangan tidak boleh ikut.
@@ -40,6 +40,15 @@ keytool -genkeypair -keystore ../keystore/blender-android.jks -alias blender-and
 
 `test_session.cpp` menguji `session.cpp` dan `surfaces.cpp` (Blender tetap terbuka saat ditinggal) dengan Android dan EGL tiruan. Jalankan di prompt Visual Studio x64: `python test_session.py <folder kerja kosong>`.
 
+## Uji peringatan RAM
+
+```sh
+javac -cp "$ANDROID_HOME/platforms/android-34/android.jar" -d <folder kosong> tools/tests/java/MemoryWatchTest.java <MemoryWatch.java dan R.java>
+java -cp <folder kosong> com.epai.oblender.MemoryWatchTest
+```
+
+`R.java` cukup berisi `class R { static class string { static int low_memory; } }` dengan paket `com.epai.oblender`.
+
 ## Uji di Blender PC
 
 Perlu Blender 3.6 untuk PC. Atur variabel ini dulu, dengan folder kosong untuk yang bertanda `<...>`:
@@ -51,6 +60,7 @@ Perlu Blender 3.6 untuk PC. Atur variabel ini dulu, dengan folder kosong untuk y
 ```sh
 blender --background --factory-startup --python-exit-code 1 --python tools/tests/test_fbx_textures.py
 blender --background --factory-startup --python-exit-code 1 --python tools/tests/test_compiled_addons.py
+blender --background --factory-startup --python-exit-code 1 --python tools/tests/test_android_defaults.py
 ```
 
 ## Mengubah modul add-on `.py` menjadi `.so`

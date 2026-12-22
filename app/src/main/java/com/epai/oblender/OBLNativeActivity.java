@@ -259,6 +259,7 @@ public class OBLNativeActivity extends NativeActivity
 
     private final TouchCursor mTouchCursor = new TouchCursor(this);
     private final SideMargin mSideMargin = new SideMargin(this);
+    private final MemoryWatch mMemoryWatch = new MemoryWatch(this);
 
     /** Called by name from libblendertouch.so, on the engine thread. */
     public void onTouchCursor(int x, int y, boolean visible) {
@@ -448,11 +449,15 @@ public class OBLNativeActivity extends NativeActivity
 
         super.onResume();
         stopService(new Intent(this, KeepAliveService.class));
+        if (mHasEngine) {
+            mMemoryWatch.start();
+        }
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        mMemoryWatch.stop();
         if (sRunning && !isFinishing()) {
             try {
                 startService(new Intent(this, KeepAliveService.class));

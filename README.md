@@ -99,6 +99,11 @@ Add-on yang Anda pasang tetap aktif setiap kali aplikasi dibuka. Setelah APK dip
 
 Add-on bisa membaca dan mengubah file di HP. Pasang hanya dari sumber tepercaya.
 
+## Hemat RAM
+
+- Undo dibatasi 10 langkah dan 256 MB. Bisa diubah di **Edit > Preferences > System > Memory & Limits**.
+- Kalau muncul "RAM HP hampir habis", simpan proyek dulu, lalu tutup aplikasi lain atau kurangi poligon dengan modifier **Decimate**.
+
 ## Kalau ada masalah
 
 Tulis di [Issues](https://github.com/manuk-bulan/Blender-Android/issues): tipe HP, versi Android, dan apa yang dilakukan sebelum masalah muncul. Lampirkan berkas dari `Blender/Logs` bila ada. Periksa isinya dulu, karena Issues bisa dibaca siapa saja.

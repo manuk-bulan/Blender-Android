@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 0.0.2
+
+- Undo dibatasi 10 langkah dan 256 MB supaya hemat RAM
+- Peringatan untuk menyimpan saat RAM HP hampir habis
+
 ## 0.0.1
 
 - Blender 3.6.22 LTS berjalan langsung di HP Android 64-bit
