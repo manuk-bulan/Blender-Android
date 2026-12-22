@@ -1,20 +1,6 @@
 # Cara build
 
-## Yang diperlukan
-
-- JDK 17 atau 21, Python 3.10+, Git
-- Android SDK: platform 34, build-tools 34+, NDK 26.1.10909125, CMake 3.22.1
-- `JAVA_HOME`, dan `ANDROID_HOME` atau berkas `local.properties` berisi `sdk.dir=...`
-
-## Langkah
-
-```sh
-python tools/get_binaries.py          # sekali saja, mengunduh sekitar 1 GB
-./gradlew :app:assembleRelease
-python tools/check_apk.py "../outputapk/Blender Android.apk"
-```
-
-APK disimpan di `outputapk`, di sebelah folder repositori.
+Alat yang diperlukan dan langkah build ada di [README](../README.md#build-sendiri). Halaman ini berisi rincian untuk yang merawat atau mengubah aplikasinya.
 
 ## Pengingat setiap build
 
@@ -38,6 +24,15 @@ Kode sumber ada di dua repo dengan isi yang sama: repo privat sebagai cadangan, 
 ## Kunci tanda tangan
 
 Kunci dibaca dari `keystore/` di sebelah folder repositori: `blender-android.jks` dan `keystore.properties` (`password=...`). Tanpa kunci itu, APK ditandatangani dengan kunci debug dan tidak bisa menimpa aplikasi yang sudah terpasang.
+
+Untuk membuat kunci sendiri, jalankan dari folder repositori. Kata sandi keystore dan kunci harus sama.
+
+```sh
+mkdir ../keystore
+keytool -genkeypair -keystore ../keystore/blender-android.jks -alias blender-android -keyalg RSA -keysize 4096 -validity 10000
+```
+
+`keytool` ada di `JAVA_HOME/bin`. Lalu buat `../keystore/keystore.properties` berisi satu baris `password=...`. Simpan salinannya di tempat aman: kalau hilang, pembaruan tidak bisa dipasang di atas versi lama.
 
 ## Uji gerakan sentuh di PC
 

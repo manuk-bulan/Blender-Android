@@ -2,11 +2,13 @@
 
 Blender 3.6.22 LTS yang berjalan langsung di HP Android, dengan layar sentuh yang bekerja seperti mouse PC.
 
+[Unduh](#unduh) · [Panel keyboard](#panel-tombol-keyboard) · [Build sendiri](#build-sendiri) · [Dukung](#dukung-proyek-ini)
+
 Dibuat oleh Manuk Bulan. Proyek tidak resmi, tidak berafiliasi dengan Blender Foundation.
 
 ## Unduh
 
-**[Unduh APK versi terbaru](https://github.com/manuk-bulan/Blender-Android/releases/latest)** (sekitar 180-190 MB)
+**[Unduh APK versi terbaru](https://github.com/manuk-bulan/Blender-Android/releases/latest)** (sekitar 190 MB)
 
 1. Buka halaman di atas, lalu ketuk berkas `.apk`.
 2. Buka berkas yang sudah diunduh. Kalau diminta, izinkan pemasangan dari browser.
@@ -116,7 +118,92 @@ Aplikasi ini gratis. Kalau terbantu dan ingin mendukung pengembangannya, donasi 
 | `tools` | Skrip pengambil berkas biner dan pemeriksa APK, dan skrip rilis |
 | `docs` | Cara build dan gambar panduan |
 
-Mesin Blender, Python, dan data lain tidak disimpan di sini, tetapi diambil dengan `tools/get_binaries.py`. Lihat [docs/BUILD.md](docs/BUILD.md).
+## Build sendiri
+
+Siapa saja boleh membangun dan mengubah aplikasi ini sesuai lisensi GNU GPL. Build memakai mesin Blender yang sudah jadi dari proyek asal, jadi Blender tidak perlu dikompilasi.
+
+### Yang diperlukan
+
+| | Versi |
+|---|---|
+| JDK | 17 atau 21 (bawaan Android Studio bisa dipakai) |
+| Android SDK | Platform 34, build-tools 34 atau lebih baru |
+| Android NDK | 26.1.10909125 |
+| CMake | 3.22.1 (dari SDK Manager) |
+| Python | 3.10 atau lebih baru |
+| Git | Versi baru |
+| Ruang kosong | Sekitar 6 GB |
+
+Platform, NDK, dan CMake bisa dipasang lewat Android Studio: **Settings > Languages & Frameworks > Android SDK**, lalu centang **Show Package Details** untuk memilih versinya.
+
+### Langkah
+
+1. Ambil kode sumber di dalam folder kosong. Hasil build nanti ditaruh di sebelah folder repo.
+
+   ```sh
+   mkdir blender-android
+   cd blender-android
+   git clone https://github.com/manuk-bulan/Blender-Android.git
+   cd Blender-Android
+   ```
+
+2. Atur lokasi JDK dan Android SDK. Sesuaikan dengan komputermu.
+
+   Windows (PowerShell):
+
+   ```powershell
+   $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+   $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+   ```
+
+   Linux (belum diuji):
+
+   ```sh
+   export JAVA_HOME=/path/ke/jdk-17
+   export ANDROID_HOME=$HOME/Android/Sdk
+   ```
+
+3. Unduh mesin Blender, Python, dan data lainnya. Cukup sekali, sekitar 850 MB.
+
+   ```sh
+   python tools/get_binaries.py
+   ```
+
+4. Build. Di Linux pakai `./gradlew`.
+
+   ```sh
+   .\gradlew :app:assembleRelease
+   ```
+
+5. Periksa hasilnya. Semua baris harus `ok`.
+
+   ```sh
+   python tools/check_apk.py "../outputapk/Blender Android.apk"
+   ```
+
+6. Pasang ke HP lewat USB, atau salin APK-nya ke HP. `adb` ada di folder `platform-tools` milik Android SDK.
+
+   ```sh
+   adb install "../outputapk/Blender Android.apk"
+   ```
+
+### Sebelum dipasang atau dibagikan
+
+- **Tanda tangan:** tanpa kunci sendiri, APK memakai kunci debug. APK itu tidak bisa menimpa versi resmi. Hapus versi resmi dulu, atau ganti `applicationId` di `app/build.gradle` supaya keduanya bisa terpasang.
+- **Kunci sendiri:** cara membuatnya ada di [docs/BUILD.md](docs/BUILD.md#kunci-tanda-tangan).
+- **Kalau membagikan hasil ubahan:** ganti nama aplikasi dan `applicationId`, ubah alamat rilis di `UpdateCheck.java`, dan sertakan kode sumbernya sesuai GNU GPL.
+- **Paket Java** `com.epai.oblender` jangan diganti, karena mesin Blender mencari kelas dengan nama itu.
+
+### Kalau build gagal
+
+| Pesan | Solusi |
+|---|---|
+| `SDK location not found` | Atur `ANDROID_HOME`, atau buat `local.properties` berisi `sdk.dir=...` |
+| `NDK not configured` atau CMake tidak ditemukan | Pasang versi yang sama persis dengan tabel di atas |
+| `the libraries are not compressed` | Kembalikan `useLegacyPackaging = true` di `app/build.gradle` |
+| `libraries unchanged` atau `Blender data` tidak `ok` | Jalankan `tools/get_binaries.py` sampai muncul `Done`, lalu build ulang |
+
+Rincian lain, termasuk pengujian dan cara rilis, ada di [docs/BUILD.md](docs/BUILD.md).
 
 ## Kredit dan lisensi
 

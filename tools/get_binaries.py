@@ -107,7 +107,10 @@ def main():
         from_apk(apk)
         clone = args.upstream or Path(temp) / "upstream"
         if not args.upstream:
-            subprocess.run(["git", "clone", REPO, str(clone)], check=True)
+            print("Downloading", REPO)
+            subprocess.run(["git", "init", "-q", str(clone)], check=True)
+            # Only the files of this commit, without the history.
+            subprocess.run(["git", "-C", str(clone), "fetch", "--depth", "1", REPO, COMMIT], check=True)
         from_upstream(clone)
     rename_libraries()
     print("Done:", len(list(LIBS.glob("*.so"))), "libraries")
